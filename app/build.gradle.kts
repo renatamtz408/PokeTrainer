@@ -1,9 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    id("org.jetbrains.kotlin.plugin.compose")
     // serializar las claves @Serializable de Nav3 se sopone que no se usara pero igual lo ponfo
-    id("org.jetbrains.kotlin.plugin.serialization")
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.0.21"
 }
 
 android {
@@ -23,10 +22,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "BASE_URL", "\"https://pokeapi.uttics.com/api/\"")
+        }
         release {
-            optimization {
-                enable = false
-            }
+            // ▼▼▼ URL DEL SERVIDOR PUBLICADO ▼▼▼
+            buildConfigField("String", "BASE_URL", "\"https://pokeapi.uttics.com/api/\"")
+            isMinifyEnabled = false
         }
     }
     compileOptions {
