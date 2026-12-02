@@ -13,6 +13,6 @@ class AppContainer(context: Context) {
     private val api: PokeApiService = NetworkModule.createApi(tokenManager)
 
     val authRepository = AuthRepository(api, tokenManager)
-    val trainerRepository = TrainerRepository(api)
+    val trainerRepository = TrainerRepository(api, tokenManager)
     val pokemonRepository = PokemonRepository(api)
 }

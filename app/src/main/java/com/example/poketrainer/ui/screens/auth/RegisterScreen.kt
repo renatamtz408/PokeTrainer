@@ -156,7 +156,7 @@ private fun RegisterContent(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "Paso único · todos los campos son obligatorios",
+                text = "Todos los campos son obligatorios",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth(),
@@ -171,12 +171,6 @@ private fun RegisterContent(
                 enabled = !uiState.isLoading,
                 singleLine = true,
                 label = { Text("Nombre") },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Outlined.Person,
-                        contentDescription = null,
-                    )
-                },
                 isError = nameError != null,
                 supportingText = nameError?.let { msg -> { Text(msg) } },
                 keyboardOptions = KeyboardOptions(
@@ -199,12 +193,6 @@ private fun RegisterContent(
                 enabled = !uiState.isLoading,
                 singleLine = true,
                 label = { Text("Email") },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Outlined.Email,
-                        contentDescription = null,
-                    )
-                },
                 isError = emailError != null,
                 supportingText = emailError?.let { msg -> { Text(msg) } },
                 keyboardOptions = KeyboardOptions(
@@ -235,12 +223,6 @@ private fun RegisterContent(
                         .fillMaxWidth()
                         .menuAnchor(MenuAnchorType.PrimaryNotEditable),
                     label = { Text("Región") },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Outlined.LocationOn,
-                            contentDescription = null,
-                        )
-                    },
                     trailingIcon = {
                         ExposedDropdownMenuDefaults.TrailingIcon(expanded = regionExpanded)
                     },
@@ -273,12 +255,6 @@ private fun RegisterContent(
                 enabled = !uiState.isLoading,
                 singleLine = true,
                 label = { Text("Contraseña") },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Outlined.Lock,
-                        contentDescription = null,
-                    )
-                },
                 trailingIcon = {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
                         Icon(
@@ -324,12 +300,6 @@ private fun RegisterContent(
                 enabled = !uiState.isLoading,
                 singleLine = true,
                 label = { Text("Confirmar contraseña") },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Outlined.Lock,
-                        contentDescription = null,
-                    )
-                },
                 trailingIcon = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (passwordsMatch) {
@@ -433,6 +403,7 @@ private fun RegisterContent(
     }
 }
 
+//prueba de vista
 @Preview(showBackground = true)
 @Composable
 private fun RegisterScreenPreview() {

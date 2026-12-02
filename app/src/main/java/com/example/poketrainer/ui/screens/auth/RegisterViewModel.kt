@@ -84,7 +84,7 @@ class RegisterViewModel(
         if (trimmedName.isEmpty()) {
             errors["name"] = "El nombre es obligatorio."
         } else if (trimmedName.length > 255) {
-            errors["name"] = "El nombre no puede superar los 255 caracteres."
+            errors["name"] = "El nombre es máximo de 255 caracteres."
         }
 
         if (trimmedEmail.isEmpty()) {
