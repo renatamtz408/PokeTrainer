@@ -24,6 +24,11 @@ class AuthInterceptor(
             originalRequest
         }
 
-        return chain.proceed(requestToSend)
+        val response = chain.proceed(requestToSend)
+        val path = originalRequest.url.encodedPath
+        if (response.code == 401 && !path.endsWith("/login") && !path.endsWith("/register")) {
+            runBlocking { tokenManager.clear() }
+        }
+        return response
     }
 }

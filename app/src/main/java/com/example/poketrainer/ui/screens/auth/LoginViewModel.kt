@@ -95,7 +95,7 @@ class LoginViewModel(
 
                     val generalMessage = when {
                         mappedFieldErrors.isNotEmpty() -> null
-                        result.code == 401 -> "El usuario o contaseña son incorrectas."
+                        result.code == 401 -> "Las credenciales proporcionadas son incorrectas."
                         else -> result.message
                     }
 

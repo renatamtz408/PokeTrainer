@@ -18,6 +18,10 @@ class TrainerListViewModel(
     private val _uiState = MutableStateFlow<UiState<List<TrainerDto>>>(UiState.Loading)
     val uiState: StateFlow<UiState<List<TrainerDto>>> = _uiState
 
+    init {
+        loadTrainers()
+    }
+
     fun loadTrainers(page: Int = 1) {
         viewModelScope.launch {
             _uiState.value = UiState.Loading
