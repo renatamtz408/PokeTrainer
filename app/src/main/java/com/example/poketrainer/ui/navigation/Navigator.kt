@@ -20,4 +20,17 @@ class Navigator(initialKey: NavKey) {
         backStack.clear()
         backStack.add(key)
     }
+
+    fun replaceTop(key: NavKey) {
+        backStack.removeLastOrNull()
+        backStack.add(key)
+    }
+
+
+    fun switchTab(tab: TopLevelDestination) {
+        backStack.clear()
+        backStack.add(MyPokemon)
+        if (tab.key != MyPokemon) backStack.add(tab.key)
+    }
+
 }
