@@ -26,11 +26,10 @@ class Navigator(initialKey: NavKey) {
         backStack.add(key)
     }
 
-
     fun switchTab(tab: TopLevelDestination) {
         backStack.clear()
-        backStack.add(MyPokemon)
-        if (tab.key != MyPokemon) backStack.add(tab.key)
+        backStack.add(PokemonListKey)
+        if (tab.route != PokemonListKey) backStack.add(tab.route)
     }
 
 }
