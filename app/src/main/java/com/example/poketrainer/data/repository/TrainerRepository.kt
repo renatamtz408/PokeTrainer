@@ -35,4 +35,11 @@ class TrainerRepository(
             is ApiResult.Error -> result
         }
     }
+
+    suspend fun deleteTrainer(id: Int): ApiResult<Unit> {
+        return when (val result = safeApiCall { api.deleteTrainer(id) }) {
+            is ApiResult.Success -> ApiResult.Success(Unit)
+            is ApiResult.Error -> result
+        }
+    }
 }

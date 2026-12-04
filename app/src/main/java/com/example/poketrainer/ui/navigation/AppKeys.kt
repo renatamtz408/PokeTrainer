@@ -8,6 +8,8 @@ import kotlinx.serialization.Serializable
 @Serializable data object RegisterKey : NavKey
 @Serializable data object PokemonListKey : NavKey
 @Serializable data class PokemonDetailKey(val id: Int) : NavKey
+@Serializable data object CreatePokemonKey : NavKey
+@Serializable data class EditPokemonKey(val id: Int) : NavKey
 @Serializable data object TrainerListKey : NavKey
 @Serializable data class TrainerDetailKey(val id: Int) : NavKey
 @Serializable data object ProfileKey : NavKey

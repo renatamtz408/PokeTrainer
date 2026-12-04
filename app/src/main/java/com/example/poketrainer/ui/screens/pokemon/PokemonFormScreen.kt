@@ -93,6 +93,9 @@ fun PokemonFormScreen(
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
+                    state.errorMessage?.let { message ->
+                        Text(message, color = MaterialTheme.colorScheme.error)
+                    }
                     val nombreErr = state.fieldErrors["nombre"]
                     OutlinedTextField(
                         value = state.nombre,
