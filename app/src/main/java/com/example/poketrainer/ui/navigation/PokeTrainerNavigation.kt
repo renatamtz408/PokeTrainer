@@ -21,7 +21,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun PokeTrainerNavigation(
-    container: AppContainer // Necesitamos esto para crear los ViewModels
+    container: AppContainer
 ) {
     val backStack = rememberNavBackStack(SplashKey)
 
