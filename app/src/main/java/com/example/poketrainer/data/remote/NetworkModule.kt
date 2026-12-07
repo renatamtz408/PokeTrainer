@@ -13,10 +13,8 @@ object NetworkModule {
 
     fun createApi(tokenManager: TokenManager): PokeApiService {
         val logging = HttpLoggingInterceptor().apply {
-            redactHeader("Authorization")
             level = if (BuildConfig.DEBUG) {
-                // Avoid logging login payloads, bearer tokens, and personal data.
-                HttpLoggingInterceptor.Level.BASIC
+                HttpLoggingInterceptor.Level.BODY
             } else {
                 HttpLoggingInterceptor.Level.NONE
             }

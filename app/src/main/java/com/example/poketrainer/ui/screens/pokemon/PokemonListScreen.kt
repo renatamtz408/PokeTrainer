@@ -57,15 +57,8 @@ fun PokemonListScreen(
     viewModel: PokemonListViewModel = viewModel(factory = PokemonListViewModel.Factory),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val snackbarHostState = remember { SnackbarHostState() }
     var pokemonToRelease by remember { mutableStateOf<PokemonDto?>(null) }
     var isRefreshing by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        viewModel.messages.collect { message ->
-            snackbarHostState.showSnackbar(message)
-        }
-    }
 
     LaunchedEffect(state) {
         if (state !is UiState.Loading) {
@@ -106,7 +99,6 @@ fun PokemonListScreen(
                 text = { Text("Capturar") },
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->
         PullToRefreshBox(
             isRefreshing = isRefreshing,

@@ -41,7 +41,6 @@ android {
 }
 
 dependencies {
-    // Compose versions come from the single catalog BOM.
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)

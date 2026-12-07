@@ -16,19 +16,13 @@ class AuthInterceptor(
             tokenManager.token.first()
         }
 
-        val requestToSend = if (!token.isNullOrBlank()) {
+        val request = if (!token.isNullOrBlank()) {
             originalRequest.newBuilder()
                 .addHeader("Authorization", "Bearer $token")
                 .build()
         } else {
             originalRequest
         }
-
-        val response = chain.proceed(requestToSend)
-        val path = originalRequest.url.encodedPath
-        if (response.code == 401 && !path.endsWith("/login") && !path.endsWith("/register")) {
-            runBlocking { tokenManager.clear() }
-        }
-        return response
+        return chain.proceed(request)
     }
 }

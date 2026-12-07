@@ -7,23 +7,27 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.poketrainer.PokeTrainerApp
 import com.example.poketrainer.data.repository.AuthRepository
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 class SplashViewModel(
     authRepository: AuthRepository,
 ) : ViewModel() {
+    private val _uiState = MutableStateFlow<SplashUiState>(SplashUiState.Loading)
+    val uiState: StateFlow<SplashUiState> = _uiState.asStateFlow()
 
-    val uiState: StateFlow<SplashUiState> = authRepository.isLoggedIn
-        .map<Boolean, SplashUiState> { logged -> SplashUiState.Result(logged) }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = SplashUiState.Loading,
-        )
-
+    init {
+        viewModelScope.launch {
+            val logged = authRepository.isLoggedIn.first()
+            _uiState.value = SplashUiState.Result(logged)
+        }
+    }
     companion object {
         val Factory = viewModelFactory {
             initializer {

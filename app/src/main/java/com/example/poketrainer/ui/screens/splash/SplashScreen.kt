@@ -46,11 +46,11 @@ fun SplashScreen(
         }
     }
 
-    SplashContent(uiState = uiState)
+    SplashG(uiState = uiState)
 }
 
 @Composable
-private fun SplashContent(
+private fun SplashG(
     uiState: SplashUiState,
 ) {
     val primary = MaterialTheme.colorScheme.primary
@@ -129,6 +129,6 @@ private fun SplashContent(
 @Composable
 private fun SplashScreenPreview() {
     PokeTrainerTheme {
-        SplashContent(uiState = SplashUiState.Loading)
+        SplashG(uiState = SplashUiState.Loading)
     }
 }

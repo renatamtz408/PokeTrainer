@@ -14,9 +14,7 @@ class AuthRepository(
     private val api: PokeApiService,
     private val tokenManager: TokenManager,
 ) {
-
     val isLoggedIn: Flow<Boolean> = tokenManager.token.map { !it.isNullOrBlank() }//revisa si hay un token guardado
-
     suspend fun login(email: String, password: String): ApiResult<TrainerDto> {
         val result = safeApiCall {
             api.login(LoginRequest(email = email, password = password))
@@ -32,7 +30,6 @@ class AuthRepository(
             is ApiResult.Error -> result
         }
     }//si el login es succes guarda el token y id de entrenador si no manda el error
-
     suspend fun register(request: RegisterRequest): ApiResult<TrainerDto> {
         val result = safeApiCall {
             api.register(request)
@@ -48,7 +45,6 @@ class AuthRepository(
             is ApiResult.Error -> result
         }
     }// hace lo mismo que el login manda a llamanar pokeapi service si es correcto garda token y id para registro si no error
-
     suspend fun logout() {
         safeApiCall { api.logout() }
         tokenManager.clear()

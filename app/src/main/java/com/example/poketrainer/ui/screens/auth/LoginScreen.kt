@@ -178,15 +178,7 @@ private fun LoginContent(
                 .height(50.dp),
             enabled = !uiState.isLoading,
         ) {
-            if (uiState.isLoading) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(20.dp),
-                    strokeWidth = 2.dp,
-                    color = MaterialTheme.colorScheme.onPrimary,
-                )
-            } else {
-                Text("Iniciar sesión")
-            }
+            Text("Iniciar sesión")
         }
 
         Spacer(modifier = Modifier.height(16.dp))

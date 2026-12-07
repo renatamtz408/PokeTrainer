@@ -34,14 +34,5 @@ suspend fun <T> safeApiCall(call: suspend () -> T): ApiResult<T> = try {
     }
     ApiResult.Error(e.code(), message, parsed?.errors.orEmpty())
 } catch (e: IOException) {
-    if (BuildConfig.DEBUG) {
-        Log.w("PokeTrainerNetwork", "${e.javaClass.simpleName}: ${e.message}")
-    }
-    val message = when (e) {
-        is UnknownHostException -> "No se encontró el servidor. Revisa tu conexión y la URL de la API."
-        is SocketTimeoutException -> "El servidor tardó demasiado en responder. Intenta de nuevo."
-        is SSLException -> "No se pudo establecer una conexión segura con el servidor."
-        else -> "No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo."
-    }
-    ApiResult.Error(null, message)
+    ApiResult.Error(null, "No se encontro el servidor, revisa tu conexión.")
 }
